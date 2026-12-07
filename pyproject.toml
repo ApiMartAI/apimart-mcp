@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "apimart-mcp"
+version = "0.1.0"
+description = "MCP server for APIMart: generate images and videos from Claude, Cursor and other MCP clients."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "APIMart", email = "wangsan@apimart.ai" }]
+keywords = ["mcp", "model-context-protocol", "apimart", "image-generation", "video-generation", "seedance", "text-to-video"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = ["mcp>=2.0,<3"]
+
+[project.urls]
+Homepage = "https://apimart.ai"
+Repository = "https://github.com/ApiMartAI/apimart-mcp"
+Issues = "https://github.com/ApiMartAI/apimart-mcp/issues"
+
+[project.scripts]
+apimart-mcp = "apimart_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/apimart_mcp"]
