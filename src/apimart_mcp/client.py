@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import time
 import urllib.error
 import urllib.request
@@ -39,6 +40,19 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 _API_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """Result downloads may redirect (CDN), but never to plain HTTP."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            raise urllib.error.HTTPError(req.full_url, code, f"refusing non-HTTPS redirect to {newurl}", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_DOWNLOAD_OPENER = urllib.request.build_opener(_HttpsOnlyRedirect)
+MAX_POLL_ERRORS = 3
 
 
 def _request(method: str, path: str, key: str, body: dict | None = None) -> dict:
@@ -81,9 +95,27 @@ def get_task(key: str, task_id: str) -> dict:
 
 
 def wait(key: str, task_id: str, timeout: float, interval: float) -> dict:
+    """Poll until the task ends or the timeout passes.
+
+    Transient polling errors are retried; if polling keeps failing, the error
+    names the task id so the result can still be fetched later instead of
+    paying for a second generation.
+    """
     deadline = time.monotonic() + timeout
+    errors = 0
     while True:
-        task = get_task(key, task_id)
+        try:
+            task = get_task(key, task_id)
+            errors = 0
+        except APIMartError as err:
+            errors += 1
+            if errors >= MAX_POLL_ERRORS:
+                raise APIMartError(
+                    f"{err} -- task {task_id} was submitted and may still finish; "
+                    f"check it later with get_task instead of generating again"
+                ) from None
+            time.sleep(max(interval, 2))
+            continue
         if task.get("status") in TERMINAL or time.monotonic() > deadline:
             return task
         time.sleep(interval)
@@ -111,6 +143,15 @@ def download(url: str, out_dir: Path, stem: str, index: int) -> Path:
     path = (out_dir / f"{stem}-{index}{suffix}").resolve()
     if path.parent != out_dir:
         raise APIMartError(f"Refusing to write outside {out_dir}")
-    with urllib.request.urlopen(url, timeout=300) as resp, open(path, "wb") as fh:
-        fh.write(resp.read())
+    tmp = path.with_name(path.name + ".part")
+    try:
+        with _DOWNLOAD_OPENER.open(url, timeout=300) as resp, open(tmp, "wb") as fh:
+            shutil.copyfileobj(resp, fh, 1024 * 1024)
+        tmp.replace(path)
+    except (urllib.error.URLError, OSError) as err:
+        tmp.unlink(missing_ok=True)
+        raise APIMartError(
+            f"Download failed for task {stem}: {err}. The result is still on the server for a while; "
+            f"retry with get_task('{stem}')"
+        ) from None
     return path
