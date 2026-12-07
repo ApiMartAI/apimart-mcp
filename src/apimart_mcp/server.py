@@ -14,6 +14,7 @@ from . import __version__, client
 mcp = MCPServer(
     name="apimart",
     title="APIMart",
+    description="Generate images and videos with APIMart models (Z-Image-Turbo, Seedance 2.5 Flash and more) from any MCP client.",
     version=__version__,
     website_url="https://apimart.ai",
     instructions=(

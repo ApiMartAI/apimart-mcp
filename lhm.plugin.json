@@ -1,0 +1,172 @@
+{
+  "author": "ApiMartAI",
+  "authorUrl": "https://github.com/ApiMartAI",
+  "description": "Generate images and videos with APIMart models (Z-Image-Turbo, Seedance 2.5 Flash and more) from any MCP client.",
+  "homepage": "https://apimart.ai",
+  "identifier": "apimartai-apimart-mcp",
+  "name": "APIMart",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "generate_image",
+      "description": "Generate an image from a text prompt and save it locally.\n\n    Args:\n        prompt: What to draw (English or Chinese).\n        model: APIMart image model id. Default z-image-turbo (fast, about $0.01 per image).\n        size: Aspect ratio such as 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3.\n        resolution: Optional tier, 1K or 2K for z-image-turbo.\n        output_dir: Folder for the file. Default $APIMART_OUTPUT_DIR or ~/apimart-output.\n    ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "model": {
+            "default": "z-image-turbo",
+            "title": "Model",
+            "type": "string"
+          },
+          "size": {
+            "default": "1:1",
+            "title": "Size",
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Resolution"
+          },
+          "output_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Output Dir"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "title": "generate_imageArguments"
+      }
+    },
+    {
+      "name": "generate_video",
+      "description": "Generate a short video (with sound by default) and save it locally.\n\n    Video jobs usually take about two minutes. If the job is not done within\n    wait_seconds, the task_id is returned; call get_task later to download it.\n\n    Args:\n        prompt: What should happen in the video.\n        model: APIMart video model id. Default seedance-2-5-flash (4-30 s, 480p or 720p, billed per second).\n        duration: Length in seconds.\n        resolution: 480p or 720p for the default model.\n        size: Aspect ratio: 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 or adaptive.\n        audio: Generate sound.\n        image_urls: Optional public reference image URLs.\n        output_dir: Folder for the file. Default $APIMART_OUTPUT_DIR or ~/apimart-output.\n        wait_seconds: How long to wait before returning the task_id instead (max 900).\n    ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "model": {
+            "default": "seedance-2-5-flash",
+            "title": "Model",
+            "type": "string"
+          },
+          "duration": {
+            "default": 5,
+            "title": "Duration",
+            "type": "integer"
+          },
+          "resolution": {
+            "default": "480p",
+            "title": "Resolution",
+            "type": "string"
+          },
+          "size": {
+            "default": "16:9",
+            "title": "Size",
+            "type": "string"
+          },
+          "audio": {
+            "default": true,
+            "title": "Audio",
+            "type": "boolean"
+          },
+          "image_urls": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Image Urls"
+          },
+          "output_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Output Dir"
+          },
+          "wait_seconds": {
+            "default": 240,
+            "title": "Wait Seconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "title": "generate_videoArguments"
+      }
+    },
+    {
+      "name": "get_task",
+      "description": "Check an APIMart image or video task and, when it has completed, download the result.\n\n    Args:\n        task_id: The id returned by generate_image or generate_video.\n        download: Save the result files when the task is complete.\n        output_dir: Folder for the files. Default $APIMART_OUTPUT_DIR or ~/apimart-output.\n    ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "download": {
+            "default": true,
+            "title": "Download",
+            "type": "boolean"
+          },
+          "output_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Output Dir"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "title": "get_taskArguments"
+      }
+    }
+  ],
+  "version": "0.1.2"
+}
