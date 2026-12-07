@@ -2,6 +2,8 @@
 
 An [MCP](https://modelcontextprotocol.io) server that lets Claude Desktop, Claude Code, Cursor, VS Code and other MCP clients generate images and videos with models hosted on [APIMart](https://apimart.ai), an OpenAI-compatible API platform for text, image, video and audio models.
 
+<!-- mcp-name: io.github.ApiMartAI/apimart-mcp -->
+
 The server handles APIMart's asynchronous task flow for you: it submits the job, polls until it finishes, and downloads the result before the temporary URL expires.
 
 ## Tools
