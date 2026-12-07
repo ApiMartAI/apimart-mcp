@@ -52,6 +52,15 @@ This repository is also a Cursor plugin (`.cursor-plugin/plugin.json`): it insta
 claude mcp add apimart --env APIMART_API_KEY=your-apimart-key -- uvx apimart-mcp
 ```
 
+### Docker
+
+```bash
+docker build -t apimart-mcp .
+docker run -i --rm -e APIMART_API_KEY -v "$HOME/apimart-output:/data" apimart-mcp
+```
+
+Inside the container files are written to `/data`; mount a host folder there to keep them.
+
 ### With pip
 
 ```bash
