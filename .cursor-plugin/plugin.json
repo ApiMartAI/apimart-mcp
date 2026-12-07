@@ -1,0 +1,17 @@
+{
+  "name": "apimart",
+  "displayName": "APIMart",
+  "version": "0.1.3",
+  "description": "Generate images and videos inside Cursor with APIMart models (Z-Image-Turbo, Seedance 2.5 Flash and more). Includes the APIMart MCP server and a skill that handles prompts, sizes, costs and long-running video tasks. Requires an APIMart API key and uv (uvx).",
+  "author": {
+    "name": "APIMart",
+    "email": "wangsan@apimart.ai"
+  },
+  "homepage": "https://apimart.ai",
+  "repository": "https://github.com/ApiMartAI/apimart-mcp",
+  "license": "MIT",
+  "keywords": ["apimart", "image-generation", "video-generation", "text-to-image", "text-to-video", "mcp", "seedance", "z-image"],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

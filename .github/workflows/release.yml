@@ -30,8 +30,9 @@ jobs:
           pkg=$(python -c "import json;print(json.load(open('server.json'))['packages'][0]['version'])")
           mod=$(python -c "import re;print(re.search(r'__version__ = \"([^\"]+)\"', open('src/apimart_mcp/__init__.py').read()).group(1))")
           lhm=$(python -c "import json;print(json.load(open('lhm.plugin.json'))['version'])")
-          echo "tag=$tag pyproject=$py server.json=$srv package=$pkg __init__=$mod lhm=$lhm"
-          test "$tag" = "$py" && test "$tag" = "$srv" && test "$tag" = "$pkg" && test "$tag" = "$mod" && test "$tag" = "$lhm"
+          cur=$(python -c "import json;print(json.load(open('.cursor-plugin/plugin.json'))['version'])")
+          echo "tag=$tag pyproject=$py server.json=$srv package=$pkg __init__=$mod lhm=$lhm cursor=$cur"
+          test "$tag" = "$py" && test "$tag" = "$srv" && test "$tag" = "$pkg" && test "$tag" = "$mod" && test "$tag" = "$lhm" && test "$tag" = "$cur"
 
       - name: Build
         run: |

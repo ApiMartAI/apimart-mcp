@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "apimart": {
+      "command": "uvx",
+      "args": ["apimart-mcp"],
+      "env": {
+        "APIMART_API_KEY": "${APIMART_API_KEY}"
+      }
+    }
+  }
+}

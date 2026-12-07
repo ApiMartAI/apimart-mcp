@@ -42,6 +42,10 @@ Files are saved to `~/apimart-output` unless you pass `output_dir` or set `APIMA
 - Claude Desktop: `claude_desktop_config.json` (Settings, Developer, Edit Config).
 - Cursor: `~/.cursor/mcp.json`.
 
+### Cursor plugin
+
+This repository is also a Cursor plugin (`.cursor-plugin/plugin.json`): it installs the MCP server plus an `apimart-media` skill. Set `APIMART_API_KEY` in your environment before starting Cursor.
+
 ### Claude Code
 
 ```bash
