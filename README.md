@@ -84,7 +84,7 @@ Typical timings from our tests: an image takes about 11 seconds; a 5-second 480p
 The defaults are chosen for speed and price. Any other APIMart image or video model id can be passed as `model`, but models differ in their fields and limits, so check the model's page first:
 
 - [Z-Image-Turbo](https://apimart.ai/model/z-image-turbo): fast text-to-image, English and Chinese prompts.
-- [Seedance 2.5 Flash](https://apimart.ai/model/doubao-seedance-2-5-flash): 4-30 s video at 480p or 720p from text, images, video or audio references, with generated sound.
+- [Seedance 2.5 Flash](https://apimart.ai/model/seedance-2-5-flash): 4-30 s video at 480p or 720p from text, images, video or audio references, with generated sound.
 
 ## Configuration
 

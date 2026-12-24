@@ -27,7 +27,7 @@ Checks a task and downloads the files once it is complete. Use it whenever a too
 
 ## Other models
 
-Any APIMart image or video model id can be passed as `model`, but fields and limits differ per model. Check the model page on https://apimart.ai before using a non-default model, for example https://apimart.ai/model/z-image-turbo or https://apimart.ai/model/doubao-seedance-2-5-flash.
+Any APIMart image or video model id can be passed as `model`, but fields and limits differ per model. Check the model page on https://apimart.ai before using a non-default model, for example https://apimart.ai/model/z-image-turbo or https://apimart.ai/model/seedance-2-5-flash.
 
 ## Setup reminder
 
